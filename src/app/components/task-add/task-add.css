@@ -1,3 +1,17 @@
 .card {
-  border-radius: 1rem;
+  border-radius: 1.5rem;
+}
+
+.form-shell {
+  background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,246,251,0.96));
+}
+
+.form-header-badge {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 111, 174, 0.1);
+  color: #cc4f89;
+  font-weight: 600;
+  font-size: 0.88rem;
 }

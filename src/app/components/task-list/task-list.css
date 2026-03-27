@@ -1,3 +1,33 @@
-.card {
-  border-radius: 1rem;
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(255, 111, 174, 0.14);
+  color: #b04a80;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.hero-card,
+.table-card {
+  border-radius: 1.5rem;
+}
+
+.hero-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.88), rgba(255,248,253,0.96));
+}
+
+.table-card .table-responsive {
+  border-radius: 1.5rem;
+}
+
+.task-title {
+  color: #4d3559;
+}
+
+.soft-action {
+  min-width: 6rem;
 }

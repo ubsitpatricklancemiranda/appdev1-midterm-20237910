@@ -1,6 +1,9 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
-  <div class="container">
-    <a class="navbar-brand fw-bold" routerLink="/tasks" (click)="closeMenu()">TaskFlow</a>
+<nav class="navbar navbar-expand-lg shadow-sm sticky-top">
+  <div class="container py-1">
+    <a class="navbar-brand fw-bold" routerLink="/tasks" (click)="closeMenu()">
+      <span class="brand-bubble">✓</span>
+      TaskFlow
+    </a>
 
     <button
       class="navbar-toggler"
@@ -14,7 +17,7 @@
     </button>
 
     <div class="collapse navbar-collapse" id="mainNavbar" [class.show]="isMenuOpen">
-      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-2">
         <li class="nav-item">
           <a
             class="nav-link"
