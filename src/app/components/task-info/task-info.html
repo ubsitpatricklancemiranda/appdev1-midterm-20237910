@@ -1,0 +1,24 @@
+@if (task) {
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+      <h2 class="h4 mb-3">Task Information</h2>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="border rounded-3 p-3 h-100 bg-light-subtle">
+            <h3 class="h6 text-uppercase text-secondary">Description</h3>
+            <p class="mb-0">{{ task.description }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="border rounded-3 p-3 h-100 bg-light-subtle">
+            <h3 class="h6 text-uppercase text-secondary">Timeline</h3>
+            <p class="mb-2"><strong>Created:</strong> {{ task.createdAt | date:'mediumDate' }}</p>
+            <p class="mb-0"><strong>Due Date:</strong> {{ task.dueDate | date:'mediumDate' }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,61 @@
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 mb-1">Task Manager</h1>
+    <p class="text-secondary mb-0">Track, update, and review your personal tasks in one place.</p>
+  </div>
+  <a class="btn btn-primary" routerLink="/tasks/new">Add New Task</a>
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Title</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (task of tasks; track task.id) {
+            <tr>
+              <td>
+                <div class="fw-semibold">{{ task.title }}</div>
+                <small class="text-secondary">Created: {{ task.createdAt | date:'mediumDate' }}</small>
+              </td>
+              <td>{{ task.dueDate | date:'mediumDate' }}</td>
+              <td>
+                <span class="badge" [class]="'badge rounded-pill ' + getStatusBadgeClass(task.status)">
+                  {{ task.status }}
+                </span>
+              </td>
+              <td>
+                <span class="badge" [class]="'badge rounded-pill ' + getPriorityBadgeClass(task.priority)">
+                  {{ task.priority }}
+                </span>
+              </td>
+              <td>
+                <div class="d-flex justify-content-end flex-wrap gap-2">
+                  <a class="btn btn-sm btn-outline-primary" [routerLink]="['/tasks', task.id]">View</a>
+                  <button class="btn btn-sm btn-outline-success" type="button" (click)="toggleStatus(task.id)">
+                    Toggle Status
+                  </button>
+                  <button class="btn btn-sm btn-outline-danger" type="button" (click)="deleteTask(task.id)">
+                    Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="text-center py-4 text-secondary">No tasks available yet.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

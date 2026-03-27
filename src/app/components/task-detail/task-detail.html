@@ -1,0 +1,40 @@
+@if (task) {
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body p-4">
+      <div class="d-flex flex-column flex-lg-row justify-content-between gap-3">
+        <div>
+          <a class="btn btn-sm btn-outline-secondary mb-3" routerLink="/tasks">Back to List</a>
+          <h1 class="h3 mb-2">{{ task.title }}</h1>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge rounded-pill" [class]="'badge ' + getStatusBadgeClass()">{{ task.status }}</span>
+            <span class="badge rounded-pill text-bg-dark">Priority: {{ task.priority }}</span>
+            <span class="badge rounded-pill text-bg-light border">Due: {{ task.dueDate | date:'mediumDate' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="nav nav-pills mt-4 gap-2">
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            [routerLink]="['/tasks', task.id, 'info']"
+            routerLinkActive="active"
+          >
+            Task Info
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            [routerLink]="['/tasks', task.id, 'edit']"
+            routerLinkActive="active"
+          >
+            Edit Task
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <router-outlet></router-outlet>
+}
