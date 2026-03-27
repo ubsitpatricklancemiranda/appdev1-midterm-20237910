@@ -35,3 +35,11 @@ ng build
 
 ## Suggested Repository Name
 `appdev1-midterm-20237910`
+
+## Commit Log Plan
+- chore: initialize Angular 21 TaskFlow project
+- feat: add task model and CRUD service with seed data
+- feat: build routed task list and detail views
+- feat: add task creation and editing forms
+- style: polish Bootstrap layout and README
+
